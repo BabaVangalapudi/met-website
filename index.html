@@ -3,20 +3,137 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MET — Mandate Expense Tracker</title>
+    <title>MET — Mandate Expense Tracker | Recurring Bills &amp; Due-Date Reminders</title>
     <meta
       name="description"
-      content="Track every recurring bill, loan EMI, rent, and subscription with exact due-date reminders. Built for Android with private offline-first sync."
+      content="Track recurring bills, loan EMIs, rent, and subscriptions with a color-coded calendar and exact due-date reminders. Get MET on Google Play for Android."
     />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://www.metracker.in/" />
+
+    <!-- Open Graph / WhatsApp / Facebook / LinkedIn / Discord -->
+    <meta property="og:site_name" content="MET — Mandate Expense Tracker" />
     <meta property="og:title" content="MET — Mandate Expense Tracker" />
     <meta
       property="og:description"
-      content="Manage recurring expenses, review monthly settlements, and never miss a due date."
+      content="Track recurring bills, loan EMIs, rent, and subscriptions with a color-coded calendar and exact due-date reminders. Now on Google Play with email OTP verification."
     />
-    <meta property="og:image" content="/brand/met-icon.png" />
+    <meta property="og:url" content="https://www.metracker.in/" />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://www.metracker.in/brand/og-image.png" />
+    <meta property="og:image:secure_url" content="https://www.metracker.in/brand/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="MET — Mandate Expense Tracker app preview showing the home dashboard and payment calendar"
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MET — Mandate Expense Tracker" />
+    <meta
+      name="twitter:description"
+      content="Track recurring bills, loan EMIs, rent, and subscriptions with a color-coded calendar and exact due-date reminders. Now on Google Play with email OTP verification."
+    />
+    <meta name="twitter:image" content="https://www.metracker.in/brand/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="MET — Mandate Expense Tracker app preview showing the home dashboard and payment calendar"
+    />
     <meta name="theme-color" content="#152842" />
     <link rel="icon" type="image/png" href="/brand/met-logo-rounded.png" />
+    <link rel="apple-touch-icon" href="/brand/met-logo-rounded.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "MET — Mandate Expense Tracker",
+            "alternateName": "MET",
+            "url": "https://www.metracker.in/"
+          },
+          {
+            "@type": "Organization",
+            "name": "MET — Mandate Expense Tracker",
+            "url": "https://www.metracker.in/",
+            "logo": "https://www.metracker.in/brand/met-logo-rounded.png",
+            "sameAs": [
+              "https://www.instagram.com/m_e_tracker/",
+              "https://www.youtube.com/@m_e_tracker",
+              "https://play.google.com/store/apps/details?id=com.babav.met"
+            ]
+          },
+          {
+            "@type": "MobileApplication",
+            "name": "MET — Mandate Expense Tracker",
+            "operatingSystem": "Android 7.0+",
+            "applicationCategory": "FinanceApplication",
+            "softwareVersion": "1.2",
+            "url": "https://www.metracker.in/",
+            "downloadUrl": "https://play.google.com/store/apps/details?id=com.babav.met",
+            "installUrl": "https://play.google.com/store/apps/details?id=com.babav.met",
+            "image": "https://www.metracker.in/brand/og-image.png",
+            "description": "Manage recurring bills, loan EMIs, rent, utilities, and subscriptions with monthly settlement tracking, a color-coded calendar, exact on-day reminders, email OTP verification, and a customized password reset flow."
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does MET auto-debit money from my bank account?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. MET is a private expense tracker and reminder app. Marking a bill paid or skipping a cycle only updates your personal records—it never moves money or modifies bank mandates."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "When do payment reminders trigger?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Reminders are scheduled with Android AlarmManager to trigger strictly on the actual due date at your chosen time (default 9:00 AM). You can toggle or adjust the time anytime in Settings."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use MET offline?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Cloud Firestore offline caching keeps your mandates and history accessible without a connection and synchronizes updates automatically when you are back online."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is my data private and removable?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Every account is strictly isolated under its own user ID. You can export backups as JSON/PDF, delete all account data, or permanently erase your account right from Settings after password confirmation."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does email verification and password reset work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "When you sign up, MET validates your email address by sending a one-time passcode (OTP) to your inbox. If you ever forget your password, the customized password reset screen guides you through recovering access securely."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where can I download MET?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "MET is available on the Google Play Store for Android 7.0 and higher. Use any Google Play button on this page to install it and receive future updates automatically."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

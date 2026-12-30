@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react'
 import {
+  ArrowUpRight,
   BellRing,
   Check,
   ChevronDown,
-  Download,
   FileText,
+  KeyRound,
   Lock,
+  MailCheck,
   Menu,
   Repeat,
   ShieldCheck,
@@ -17,13 +19,75 @@ import {
   APP_VERSION,
   CAPABILITIES,
   FAQS,
+  INSTAGRAM_URL,
+  PLAY_STORE_URL,
   PRIVACY_POINTS,
   PRIVACY_SECTIONS,
+  RECENT_UPDATES,
   SCREENSHOTS,
-  TERMS_SECTIONS
+  TERMS_SECTIONS,
+  YOUTUBE_URL
 } from './data/appContent'
 
 const HERO_IDS = ['calendar', 'home', 'payments']
+
+function GooglePlayIcon({ size = 18 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M3.61 1.814L13.793 12 3.61 22.186a1.48 1.48 0 0 1-.61-1.2V3.014c0-.49.235-.93.61-1.2zM14.85 13.06l2.63 2.63-11.2 6.37 8.57-9zM18.69 8.71l2.58 1.47c.97.55.97 1.95 0 2.5l-2.58 1.47-2.89-2.89 2.89-2.55zM6.28 1.94l11.2 6.37-2.63 2.63-8.57-9z" />
+    </svg>
+  )
+}
+
+function InstagramIcon({ size = 18 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  )
+}
+
+function YouTubeIcon({ size = 18 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+      <path d="m10 15 5-3-5-3z" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}
+
+function UpdateIcon({ name }) {
+  switch (name) {
+    case 'mail':
+      return <MailCheck size={20} strokeWidth={2} aria-hidden="true" />
+    case 'key':
+      return <KeyRound size={20} strokeWidth={2} aria-hidden="true" />
+    default:
+      return <GooglePlayIcon size={18} />
+  }
+}
 
 function CapabilityIcon({ name }) {
   switch (name) {
@@ -105,7 +169,6 @@ export default function App() {
   const [openFaq, setOpenFaq] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
   const [legalModal, setLegalModal] = useState(null)
-  const [toast, setToast] = useState(null)
 
   const heroScreens = HERO_IDS.map((id) => SCREENSHOTS.find((s) => s.id === id))
   const leftId = heroScreens.filter((s) => s.id !== heroCenter)[0].id
@@ -121,12 +184,6 @@ export default function App() {
     return () => window.removeEventListener('hashchange', syncHash)
   }, [])
 
-  useEffect(() => {
-    if (!toast) return
-    const timer = setTimeout(() => setToast(null), 3200)
-    return () => clearTimeout(timer)
-  }, [toast])
-
   const openLegal = (type) => {
     setLegalModal(type)
     window.history.replaceState(null, '', `#${type}`)
@@ -137,11 +194,6 @@ export default function App() {
     if (window.location.hash === '#privacy' || window.location.hash === '#terms') {
       window.history.replaceState(null, '', window.location.pathname)
     }
-  }
-
-  const handleDownloadClick = () => {
-    setToast('Scroll to install instructions or replace link with your Play Store / APK URL')
-    document.getElementById('download')?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (
@@ -161,12 +213,18 @@ export default function App() {
 
           <nav className={`site-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Primary">
             <a href="#features" onClick={() => setMenuOpen(false)}>Features</a>
+            <a href="#updates" onClick={() => setMenuOpen(false)}>Updates</a>
             <a href="#screens" onClick={() => setMenuOpen(false)}>Screens</a>
             <a href="#privacy-section" onClick={() => setMenuOpen(false)}>Privacy</a>
             <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
           </nav>
 
-          <a href="#download" className="btn btn-primary btn-sm header-cta">
+          <a
+            href={PLAY_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary btn-sm header-cta"
+          >
             Get the app
           </a>
 
@@ -189,17 +247,22 @@ export default function App() {
             <div>
               <div className="hero-badge">
                 <span className="badge-dot" aria-hidden="true" />
-                <span>Android v{APP_VERSION} &bull; Preparing for Google Play</span>
+                <span>Android v{APP_VERSION} &bull; Now on Google Play</span>
               </div>
               <h1>Manage recurring bills. Never miss a due date.</h1>
               <p className="hero-copy">
                 MET keeps rent, loan EMIs, utilities, and subscriptions organized with monthly settlement tracking, a color-coded calendar, and exact due-date reminders.
               </p>
               <div className="hero-actions">
-                <button type="button" className="btn btn-primary" onClick={handleDownloadClick}>
-                  <Download size={18} aria-hidden="true" />
-                  <span>Get MET v{APP_VERSION}</span>
-                </button>
+                <a
+                  href={PLAY_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary"
+                >
+                  <GooglePlayIcon size={18} />
+                  <span>Get it on Google Play</span>
+                </a>
                 <a href="#screens" className="btn btn-ghost">
                   <Smartphone size={18} aria-hidden="true" />
                   <span>Preview screens</span>
@@ -263,6 +326,48 @@ export default function App() {
           </div>
         </section>
 
+        {/* Recent Updates */}
+        <section id="updates" className="section updates-section">
+          <div className="container">
+            <div className="section-head">
+              <div className="updates-kicker">
+                <span className="badge-dot" aria-hidden="true" />
+                <span>Updated {APP_RELEASE_DATE}</span>
+              </div>
+              <h2>What&apos;s new in MET</h2>
+              <p>
+                Recent security and experience upgrades shipped to the Android app, now live on Google Play.
+              </p>
+            </div>
+
+            <div className="updates-grid">
+              {RECENT_UPDATES.map((item) => (
+                <article key={item.id} className="update-card">
+                  <div className="update-card-top">
+                    <div className="cap-icon">
+                      <UpdateIcon name={item.icon} />
+                    </div>
+                    <span className="update-tag">{item.tag}</span>
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                  {item.id === 'play-store' && (
+                    <a
+                      href={PLAY_STORE_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="update-link"
+                    >
+                      <span>Open on Google Play</span>
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                  )}
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Interactive Screen Tour */}
         <section id="screens" className="section">
           <div className="container">
@@ -310,8 +415,14 @@ export default function App() {
                     </li>
                   ))}
                 </ul>
-                <a href="#download" className="btn btn-blue btn-sm">
-                  Install MET on Android
+                <a
+                  href={PLAY_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-blue btn-sm"
+                >
+                  <GooglePlayIcon size={16} />
+                  <span>Install on Google Play</span>
                 </a>
               </div>
             </div>
@@ -350,9 +461,9 @@ export default function App() {
         <section id="download" className="section">
           <div className="container">
             <div className="section-head">
-              <h2>Get MET on Android</h2>
+              <h2>Get MET on Google Play</h2>
               <p>
-                Ready for Android 7.0 and higher. Install directly with the v{APP_VERSION} APK or link your Google Play Store release URL here once live.
+                Available for Android 7.0 and higher. Install directly from the Play Store to stay on the latest release automatically.
               </p>
             </div>
 
@@ -368,19 +479,18 @@ export default function App() {
                   </div>
                 </div>
                 <p className="download-note">
-                  Google Play Store listing is coming soon. To serve direct APK downloads from this site, drop <code>MET-v{APP_VERSION}-debug.apk</code> into <code>public/downloads/</code> and link the button below.
+                  Now live on Google Play with email OTP verification, a customized password reset UI, exact due-date reminders, and offline-first sync.
                 </p>
                 <div className="hero-actions">
-                  <button
-                    type="button"
+                  <a
+                    href={PLAY_STORE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="btn btn-primary"
-                    onClick={() =>
-                      setToast('Host your signed APK or Play Store URL to enable one-tap downloads')
-                    }
                   >
-                    <Download size={18} aria-hidden="true" />
-                    <span>Download APK (v{APP_VERSION})</span>
-                  </button>
+                    <GooglePlayIcon size={18} />
+                    <span>Get it on Google Play</span>
+                  </a>
                   <button
                     type="button"
                     className="btn btn-ghost"
@@ -397,15 +507,15 @@ export default function App() {
                   <li>
                     <span className="step-num">1</span>
                     <div>
-                      <strong>Download & install</strong>
-                      <span>Open the APK on your Android phone and allow installation when prompted.</span>
+                      <strong>Install from Google Play</strong>
+                      <span>Open the MET listing on Google Play and tap Install on your Android phone.</span>
                     </div>
                   </li>
                   <li>
                     <span className="step-num">2</span>
                     <div>
-                      <strong>Add your recurring mandates</strong>
-                      <span>Enter rent, loan EMIs, utilities, or OTT plans with their monthly due day.</span>
+                      <strong>Verify your email &amp; add mandates</strong>
+                      <span>Confirm your account using the one-time OTP sent to your email, then add rent, EMIs, utilities, or subscriptions.</span>
                     </div>
                   </li>
                   <li>
@@ -444,7 +554,22 @@ export default function App() {
                     </button>
                     <div className="faq-body">
                       <div className="faq-body-inner">
-                        <p>{item.a}</p>
+                        <p>
+                          {item.a}
+                          {item.linkUrl && (
+                            <>
+                              {' '}
+                              <a
+                                href={item.linkUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="faq-inline-link"
+                              >
+                                {item.linkLabel}
+                              </a>
+                            </>
+                          )}
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -473,28 +598,52 @@ export default function App() {
             </p>
           </div>
 
-          <div className="footer-links">
-            <button type="button" className="footer-link-btn" onClick={() => openLegal('privacy')}>
-              Privacy Policy
-            </button>
-            <button type="button" className="footer-link-btn" onClick={() => openLegal('terms')}>
-              Terms &amp; Conditions
-            </button>
-            <a href="#download" className="footer-link-btn" style={{ textDecoration: 'none' }}>
-              Download
-            </a>
+          <div className="footer-right">
+            <div className="footer-socials" aria-label="Social links">
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-pill"
+                aria-label="Follow MET on Instagram"
+              >
+                <InstagramIcon size={17} />
+                <span>Instagram</span>
+              </a>
+              <a
+                href={YOUTUBE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-pill"
+                aria-label="Subscribe to MET on YouTube"
+              >
+                <YouTubeIcon size={17} />
+                <span>YouTube</span>
+              </a>
+            </div>
+
+            <div className="footer-links">
+              <button type="button" className="footer-link-btn" onClick={() => openLegal('privacy')}>
+                Privacy Policy
+              </button>
+              <button type="button" className="footer-link-btn" onClick={() => openLegal('terms')}>
+                Terms &amp; Conditions
+              </button>
+              <a
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-link-btn"
+                style={{ textDecoration: 'none' }}
+              >
+                Google Play
+              </a>
+            </div>
           </div>
         </div>
       </footer>
 
       <LegalModal type={legalModal} onClose={closeLegal} />
-
-      {toast && (
-        <div className="web-toast" role="status" aria-live="polite">
-          <Check size={16} color="#40EEA7" aria-hidden="true" />
-          <span>{toast}</span>
-        </div>
-      )}
     </>
   )
 }

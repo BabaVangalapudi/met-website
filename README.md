@@ -16,8 +16,11 @@ npm run preview  # Preview production build
 - **Vercel:** Import this folder (already includes `vercel.json` for SPA routing) and deploy.
 - **Netlify / Cloudflare Pages:** Build command `npm run build`, publish directory `dist`.
 
-## Enabling Direct APK or Play Store Download
+## App & Social Links
 
-- Once live on Google Play, update the download CTA button in `src/App.jsx` to your Play Store listing URL.
-- For direct APK downloads, place `MET-v1.2-debug.apk` (or signed release APK) into `public/downloads/` and link the button to `/downloads/MET-v1.2-debug.apk`.
-- The Privacy Policy and Terms modals are also directly linkable via `#privacy` and `#terms` (useful for Google Play Console).
+Configured in `src/data/appContent.js`:
+
+- **Google Play Store:** `https://play.google.com/store/apps/details?id=com.babav.met`
+- **Instagram:** `https://www.instagram.com/m_e_tracker/`
+- **YouTube:** `https://www.youtube.com/@m_e_tracker`
+- The Privacy Policy and Terms modals are directly linkable via `#privacy` and `#terms` (useful for Google Play Console).

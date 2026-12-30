@@ -1,5 +1,36 @@
-export const APP_VERSION = '1.2'
+export const APP_VERSION = '1.3'
 export const APP_RELEASE_DATE = 'December 2026'
+
+export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.babav.met'
+export const INSTAGRAM_URL = 'https://www.instagram.com/m_e_tracker/'
+export const YOUTUBE_URL = 'https://www.youtube.com/@m_e_tracker'
+
+export const RECENT_UPDATES = [
+  {
+    id: 'email-otp',
+    icon: 'mail',
+    tag: 'Security',
+    title: 'Email validation with OTP',
+    description:
+      'New sign-ups now validate your email address using a one-time passcode (OTP) sent straight to your inbox before activating access.'
+  },
+  {
+    id: 'password-reset',
+    icon: 'key',
+    tag: 'Experience',
+    title: 'Custom password reset UI',
+    description:
+      'A redesigned, customized password reset screen makes account recovery clearer with inline validation and guided feedback.'
+  },
+  {
+    id: 'play-store',
+    icon: 'play',
+    tag: 'Release',
+    title: 'Available on Google Play',
+    description:
+      'Install and update MET directly from Google Play on Android 7.0+ without sideloading manual APK files.'
+  }
+]
 
 export const SCREENSHOTS = [
   {
@@ -63,13 +94,13 @@ export const SCREENSHOTS = [
     tab: 'Sign up',
     file: '/screenshots/create-account.png',
     alt: 'MET Join MET create account screen with password visibility toggle and Terms & Conditions card',
-    title: 'Quick private onboarding',
+    title: 'Verified, private onboarding',
     summary:
-      'Create an account with just your name and email. Your mandates stay synced privately to your account with offline persistence—no bank logins, OTPs, or card numbers needed.',
+      'Create an account with your name and email, validated with a one-time passcode (OTP) sent straight to your inbox. No bank logins, UPI PINs, or card numbers needed.',
     highlights: [
-      'Inline validation with clear password strength feedback',
-      'Offline-accessible Terms & Conditions review before signup',
-      'Email/password authentication powered by Firebase'
+      'Email validation with one-time OTP verification sent to your email',
+      'Customized password reset UI for smooth account recovery',
+      'Inline validation with password strength feedback and Terms review'
     ]
   }
 ]
@@ -108,7 +139,7 @@ export const PRIVACY_POINTS = [
   },
   {
     title: 'Never touches your bank',
-    detail: 'MET never asks for net-banking credentials, UPI PINs, OTPs, or card CVVs. You stay in complete control.'
+    detail: 'MET never asks for net-banking credentials, UPI PINs, bank OTPs, or card CVVs. Email OTPs are used strictly to verify your account email.'
   },
   {
     title: 'Offline durability',
@@ -138,15 +169,21 @@ export const FAQS = [
     a: 'Every account is strictly isolated under its own user ID. You can export backups as JSON/PDF, delete all account data, or permanently erase your account right from Settings after password confirmation.'
   },
   {
-    q: 'When will MET launch on Google Play Store?',
-    a: 'MET v1.2 is prepared for Google Play review. You can install the verified local Android APK today while the store listing completes rollout.'
+    q: 'How does email verification and password reset work?',
+    a: 'When you sign up, MET validates your email address by sending a one-time passcode (OTP) to your inbox. If you ever forget your password, the customized password reset screen guides you through recovering access securely.'
+  },
+  {
+    q: 'Where can I download MET?',
+    a: 'MET is available on the Google Play Store for Android 7.0 and higher. Use any Google Play button on this page to install it and receive future updates automatically.',
+    linkLabel: 'Open Google Play Store',
+    linkUrl: PLAY_STORE_URL
   }
 ]
 
 export const TERMS_SECTIONS = [
   {
     heading: 'Your account',
-    body: 'By creating an account, you accept these terms. MET uses Firebase Authentication for email and password sign-in. Use an email address you control, keep your password private, and use password reset if you lose access.'
+    body: 'By creating an account, you accept these terms. MET uses Firebase Authentication with email OTP verification for sign-up and a customized password reset flow if you lose access. Use an email address you control and keep your password private.'
   },
   {
     heading: 'Expense tracking',
