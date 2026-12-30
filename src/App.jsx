@@ -217,16 +217,65 @@ export default function App() {
             <a href="#screens" onClick={() => setMenuOpen(false)}>Screens</a>
             <a href="#privacy-section" onClick={() => setMenuOpen(false)}>Privacy</a>
             <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
+            <div className="nav-mobile-socials" aria-label="Social links">
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-pill"
+                aria-label="Follow MET on Instagram"
+                onClick={() => setMenuOpen(false)}
+              >
+                <InstagramIcon size={16} />
+                <span>Instagram</span>
+              </a>
+              <a
+                href={YOUTUBE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-pill"
+                aria-label="Subscribe to MET on YouTube"
+                onClick={() => setMenuOpen(false)}
+              >
+                <YouTubeIcon size={16} />
+                <span>YouTube</span>
+              </a>
+            </div>
           </nav>
 
-          <a
-            href={PLAY_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary btn-sm header-cta"
-          >
-            Get the app
-          </a>
+          <div className="header-actions">
+            <div className="header-socials" aria-label="Social links">
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="header-social-btn"
+                aria-label="Follow MET on Instagram"
+                title="Instagram"
+              >
+                <InstagramIcon size={18} />
+              </a>
+              <a
+                href={YOUTUBE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="header-social-btn"
+                aria-label="Subscribe to MET on YouTube"
+                title="YouTube"
+              >
+                <YouTubeIcon size={18} />
+              </a>
+            </div>
+
+            <a
+              href={PLAY_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary btn-sm header-cta"
+            >
+              Get the app
+            </a>
+          </div>
 
           <button
             type="button"
